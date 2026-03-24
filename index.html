@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест по Glide</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        padding: 20px;
+    }
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+        text-align: center;
+    }
+    .question {
+        margin-bottom: 20px;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #45a049;
+    }
+    #result {
+        margin-top: 20px;
+        font-size: 18px;
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Тест по Glide</h1>
+
+    <div class="question">
+        <p>1. Можно ли создать приложение без программирования?</p>
+        <label><input type="radio" name="q1" value="yes"> Да</label>
+        <label><input type="radio" name="q1" value="no"> Нет</label>
+    </div>
+
+    <div class="question">
+        <p>2. Поддерживает ли Glide добавление изображений?</p>
+        <label><input type="radio" name="q2" value="yes"> Да</label>
+        <label><input type="radio" name="q2" value="no"> Нет</label>
+    </div>
+
+    <div class="question">
+        <p>3. Можно ли менять цвет одежды в приложении?</p>
+        <label><input type="radio" name="q3" value="yes"> Да</label>
+        <label><input type="radio" name="q3" value="no"> Нет</label>
+    </div>
+
+    <div class="question">
+        <p>4. Glide подходит для мобильных приложений?</p>
+        <label><input type="radio" name="q4" value="yes"> Да</label>
+        <label><input type="radio" name="q4" value="no"> Нет</label>
+    </div>
+
+    <div class="question">
+        <p>5. Можно ли продавать дизайны через такое приложение?</p>
+        <label><input type="radio" name="q5" value="yes"> Да</label>
+        <label><input type="radio" name="q5" value="no"> Нет</label>
+    </div>
+
+    <button onclick="checkAnswers()">Проверить</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkAnswers() {
+    let correct = 0;
+
+    const answers = {
+        q1: "yes",
+        q2: "yes",
+        q3: "yes",
+        q4: "yes",
+        q5: "yes"
+    };
+
+    for (let key in answers) {
+        let selected = document.querySelector(`input[name=${key}]:checked`);
+        if (selected && selected.value === answers[key]) {
+            correct++;
+        }
+    }
+
+    let percent = (correct / 5) * 100;
+    document.getElementById("result").innerText =
+        "Ты набрал: " + percent + "% (" + correct + " из 5)";
+}
+</script>
+
+</body>
+</html>
